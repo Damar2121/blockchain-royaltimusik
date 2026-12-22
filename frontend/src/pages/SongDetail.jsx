@@ -1,17 +1,18 @@
 import { useParams } from 'react-router-dom';
 import RoyaltyTable from '../components/RoyaltyTable.jsx';
+import PayRoyaltyForm from '../components/PayRoyaltyForm.jsx';
 
 /**
  * Halaman Detail Lagu
  * Branch: feat/song-detail (info hak cipta, tabel kolaborator, simulasi dana, tautan explorer)
- *         feat/royalty-history (tombol/form pembayaran royalti via Payment Splitter)
- * PIC: Muhammad Islam (20230140220) & Panji Pranantya Immadulhaq (20230140230)
+ *         feat/smart-contract (komponen pembayaran otomatis PayRoyaltyForm)
+ * PIC: Muhammad Islam (20230140220) & Damar Sadewa Putra Purwanta (20230140110)
  *
  * TODO:
  * - Ambil detail lagu & daftar kolaborator berdasarkan tokenId dari smart contract
  * - Tampilkan info hak cipta, cover, pemutar audio, dan tautan ke Block Explorer
  * - Tampilkan RoyaltyTable dan fitur simulasi pembagian dana
- * - Tambahkan form pembayaran royalti yang memanggil payRoyalty(tokenId)
+ * - Teruskan daftar collaborators dari contract ke PayRoyaltyForm
  */
 export default function SongDetail() {
   const { tokenId } = useParams();
@@ -23,6 +24,7 @@ export default function SongDetail() {
         Placeholder halaman detail lagu (<code>feat/song-detail</code>).
       </p>
       <RoyaltyTable />
+      <PayRoyaltyForm tokenId={tokenId} />
     </section>
   );
 }
