@@ -4,7 +4,7 @@ import contractArtifact from '../abi/MusicRoyalty.json';
 /**
  * Helper koneksi MetaMask & instance smart contract (ethers.js v6)
  * Branch: feat/wallet-auth
- * PIC: Damar Sadewa Putra Purwanta (20230140110)
+ * PIC: Yoga Prasetyo Nurdzakki (20230140089)
  *
  * TODO:
  * - Lengkapi fungsi switchNetwork() untuk jaringan blockchain internal Prodi TI UMY

@@ -7,7 +7,7 @@ pragma solidity ^0.8.20;
  *         mendistribusikan royalti otomatis ke kolaborator (Payment Splitter).
  *
  * Branch: feat/smart-contract
- * PIC: Yoga Prasetyo Nurdzakki (20230140089)
+ * PIC: Damar Sadewa Putra Purwanta (20230140110)
  *
  * TODO:
  * - Warisi ERC721URIStorage & Ownable dari OpenZeppelin (atau implementasi minimal)

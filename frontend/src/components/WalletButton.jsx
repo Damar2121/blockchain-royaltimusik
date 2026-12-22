@@ -1,7 +1,7 @@
 /**
  * WalletButton
  * Branch: feat/wallet-auth
- * PIC: Damar Sadewa Putra Purwanta (20230140110)
+ * PIC: Yoga Prasetyo Nurdzakki (20230140089)
  *
  * TODO:
  * - Integrasikan koneksi MetaMask melalui utils/contract.js

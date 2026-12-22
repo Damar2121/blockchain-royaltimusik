@@ -2,16 +2,16 @@
 
 Aplikasi berbasis blockchain untuk mencatat hak cipta master lagu dalam bentuk NFT (ERC-721) dan membagi pembayaran royalti secara otomatis ke dompet setiap kolaborator menggunakan *smart contract payment splitter*.
 
-## Anggota Kelompok 6
+## Anggota Kelompok 6 & Pembagian Tugas
 
-| No | Nama | NIM |
-|---|---|---|
-| 1 | Yoga Prasetyo Nurdzakki | 20230140089 |
-| 2 | Kamilia Nurmala Hayati | 20230140108 |
-| 3 | Damar Sadewa Putra Purwanta | 20230140110 |
-| 4 | Lyvia Ayuning Larastari | 20230140182 |
-| 5 | Muhammad Islam | 20230140220 |
-| 6 | Panji Pranantya Immadulhaq | 20230140230 |
+| No | Nama | NIM | Branch | Fitur Utama (MVP) |
+|---|---|---|---|---|
+| 1 | Yoga Prasetyo Nurdzakki | 20230140089 | `feat/wallet-auth` | Koneksi Dompet (MetaMask & `ethers.js`) |
+| 2 | Kamilia Nurmala Hayati | 20230140108 | `feat/mint-song` | Registrasi Lagu, Upload IPFS & Mint NFT |
+| 3 | Damar Sadewa Putra Purwanta | 20230140110 | `feat/smart-contract` | Pembayaran & Pembagian Otomatis (`MusicRoyalty.sol` ERC-721 + Payment Splitter) |
+| 4 | Lyvia Ayuning Larastari | 20230140182 | `feat/catalog-player` | Katalog Lagu & Pemutar Audio |
+| 5 | Muhammad Islam | 20230140220 | `feat/song-detail` | Halaman Detail Lagu & Simulasi Bagi Hasil |
+| 6 | Panji Pranantya Immadulhaq | 20230140230 | `feat/royalty-history` | Riwayat Royalti & Rincian Transaksi |
 
 ## Deskripsi Singkat
 
