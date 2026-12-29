@@ -144,9 +144,13 @@ export async function getReadOnlyContract() {
 
   if (window.ethereum) {
     try {
-      return await getContract(false);
+      const provider = new ethers.BrowserProvider(window.ethereum);
+      const network = await provider.getNetwork();
+      if (Number(network.chainId) === CHAIN_ID) {
+        return new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, provider);
+      }
     } catch {
-      // Fallback ke RPC langsung jika wallet belum aktif atau berbeda jaringan
+      // Fall back to the configured RPC if the wallet provider is unavailable.
     }
   }
 

@@ -1,0 +1,292 @@
+/* Katalog Lagu (feat/catalog-player)
+   Memakai kelas global dari index.css: .card, .btn, .muted */
+
+/* Halaman */
+.catalog-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: 7rem; /* ruang agar tidak tertutup pemutar tetap */
+}
+
+.catalog-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.catalog-header h1 {
+  font-size: 1.75rem;
+  color: #111827;
+}
+
+.catalog-header p {
+  margin-top: 0.25rem;
+}
+
+.catalog-status {
+  padding: 0.85rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.catalog-status-error {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+/* Kartu */
+.catalog-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.catalog-card {
+  margin-top: 0;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.catalog-card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.catalog-cover,
+.catalog-cover-placeholder {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  margin: 0.75rem 0 0 0.75rem;
+  border-radius: 8px;
+  object-fit: cover;
+  background-color: #f3f4f6;
+}
+
+.catalog-cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #9ca3af;
+}
+
+.catalog-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem 0.75rem 0.75rem;
+}
+
+.catalog-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.catalog-body p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.catalog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+}
+
+.catalog-badge {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.catalog-play {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.catalog-play.is-active {
+  background-color: #15803d;
+}
+
+.catalog-play.is-active:hover {
+  background-color: #166534;
+}
+
+.catalog-link {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  font-size: 0.85rem;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.catalog-link:hover {
+  text-decoration: underline;
+}
+
+/* Pemutar terpusat (fixed di bawah layar) */
+.player-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background-color: #111827;
+  color: #f9fafb;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.player-cover {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  object-fit: cover;
+  background-color: #374151;
+}
+
+.player-cover-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+}
+
+.player-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.player-text strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-text span {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 2 1 320px;
+}
+
+.player-volume {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.player-btn {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.player-btn:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.player-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.player-range {
+  flex: 1;
+  accent-color: #2563eb;
+}
+
+.player-range-small {
+  flex: 0 0 100px;
+}
+
+.player-range:disabled {
+  opacity: 0.5;
+}
+
+.player-time {
+  min-width: 38px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: #d1d5db;
+}
+
+.player-error {
+  width: 100%;
+  margin: 0;
+  font-size: 0.8rem;
+  color: #fca5a5;
+}
+
+@media (max-width: 768px) {
+  .catalog-header {
+    align-items: stretch;
+  }
+
+  .catalog-page {
+    padding-bottom: 12rem;
+  }
+
+  .player-info,
+  .player-controls,
+  .player-volume {
+    flex-basis: 100%;
+  }
+
+  .player-volume {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
