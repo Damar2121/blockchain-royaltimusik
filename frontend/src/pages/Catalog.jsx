@@ -26,6 +26,7 @@ export default function Catalog() {
     async function load() {
       setLoading(true);
       setError('');
+      setSongs([]);
 
       try {
         let data;
@@ -33,8 +34,9 @@ export default function Catalog() {
         if (onlyMine) {
           const address = await getConnectedAddress();
           if (!address) {
-            setSongs([]);
-            setError('Hubungkan wallet MetaMask terlebih dahulu.');
+            if (!cancelled) {
+              setError('Hubungkan wallet MetaMask terlebih dahulu.');
+            }
             return;
           }
           data = await fetchCollaboratorSongs(address);
@@ -45,9 +47,10 @@ export default function Catalog() {
         if (!cancelled) setSongs(data);
       } catch (err) {
         if (!cancelled) {
+          const detail = err?.shortMessage || err?.message || 'Kesalahan tidak diketahui.';
           setError(
             'Gagal memuat katalog. Pastikan terhubung ke jaringan kampus (LAN/VPN). Detail: ' +
-              err.message
+              detail
           );
         }
       } finally {
