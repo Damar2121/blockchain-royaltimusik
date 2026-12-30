@@ -6,7 +6,7 @@ Aplikasi berbasis blockchain untuk mencatat hak cipta master lagu dalam bentuk N
 
 | No | Nama | NIM | Branch | Fitur Utama (MVP) |
 |---|---|---|---|---|
-| 1 | Yoga Prasetyo Nurdzakki | 20230140089 | `feat/wallet-auth` | Koneksi Dompet (MetaMask & `ethers.js`) |
+| 1 | Yoga Prasetyo Nurdzakki | 20230140089 | `feat/wallet-auth` | Koneksi Dompet (MetaMask & ethers.js) |
 | 2 | Kamilia Nurmala Hayati | 20230140108 | `feat/mint-song` | Registrasi Lagu, Upload IPFS & Mint NFT |
 | 3 | Damar Sadewa Putra Purwanta | 20230140110 | `feat/smart-contract` | Pembayaran & Pembagian Otomatis (`MusicRoyalty.sol` ERC-721 + Payment Splitter) |
 | 4 | Lyvia Ayuning Larastari | 20230140182 | `feat/catalog-player` | Katalog Lagu & Pemutar Audio |
@@ -28,7 +28,19 @@ Musisi independen sering menghadapi kesulitan dalam membuktikan kepemilikan asli
 
 ## Teknologi
 
-* **Smart Contract:** ERC-721 (NFT) & Payment Splitter
-* **Penyimpanan:** IPFS
-* **Frontend:** Web sederhana terintegrasi MetaMask
-* **Jaringan:** Server & jaringan blockchain internal Prodi TI UMY
+* **Smart Contract:** Solidity — ERC-721 (NFT) & Payment Splitter (`contracts/MusicRoyalty.sol`)
+* **Penyimpanan:** IPFS melalui Pinata
+* **Frontend:** React + Vite terintegrasi MetaMask (`ethers.js`)
+* **Jaringan:** Server & jaringan blockchain internal Prodi TI UMY — `CointmuDevnet` (Chain ID `1912`)
+
+## Cara Menjalankan
+
+1. **Prasyarat:**
+   * Terhubung ke jaringan internal/VPN kampus UMY agar RPC `http://10.64.24.106:8585` dapat diakses.
+   * Node.js terpasang dan ekstensi MetaMask aktif di jaringan **CointmuDevnet** (Chain ID `1912`) dengan saldo `CMU`.
+
+2. **Install & konfigurasi frontend:**
+   ```bash
+   cd frontend
+   npm install
+   cp .env.example .env
