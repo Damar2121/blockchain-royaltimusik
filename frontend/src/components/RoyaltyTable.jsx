@@ -29,59 +29,60 @@ export default function RoyaltyTable({
 
   if (!collaborators.length) {
     return (
-      <div className="rounded-xl border border-neutral-800 p-4 text-sm text-neutral-400">
+      <div className="alert">
         Belum ada data kolaborator untuk lagu ini.
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-neutral-800">
-      <table className="w-full text-left text-sm">
-        <thead className="bg-neutral-900 text-neutral-300">
+    <div className="table-wrap">
+      <table className="data-table">
+        <thead>
           <tr>
-            <th className="px-4 py-3">Kolaborator</th>
-            <th className="px-4 py-3">Porsi (BPS)</th>
-            <th className="px-4 py-3">Persentase</th>
-            <th className="px-4 py-3">Estimasi Split ({simulationEth || 0} ETH)</th>
+            <th>Kolaborator</th>
+            <th>Peran</th>
+            <th>Porsi (BPS)</th>
+            <th>Persentase</th>
+            <th>Estimasi Split ({simulationEth || 0} CMU)</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-neutral-800">
+        <tbody>
           {collaborators.map((collab, idx) => {
             const bps = Number(collab.bps || 0);
             const pct = (bps / 100).toFixed(2);
             const url = getExplorerUrl('address', collab.account);
 
             return (
-              <tr key={`${collab.account}-${idx}`} className="hover:bg-neutral-900/50">
-                <td className="px-4 py-3 font-mono">
+              <tr key={`${collab.account}-${idx}`}>
+                <td className="mono">
                   {url ? (
                     <a
                       href={url}
                       target="_blank"
                       rel="noreferrer"
-                      className="underline hover:opacity-80"
                       title={collab.account}
                     >
-                      {shortenAddress(collab.account)}
+                      {shortenAddress(collab.account)} ↗
                     </a>
                   ) : (
                     <span title={collab.account}>{shortenAddress(collab.account)}</span>
                   )}
                 </td>
-                <td className="px-4 py-3">{bps}</td>
-                <td className="px-4 py-3">{pct}%</td>
-                <td className="px-4 py-3 font-mono">{getEstimatedEth(collab, idx)} ETH</td>
+                <td>{collab.role || 'Kolaborator'}</td>
+                <td>{bps}</td>
+                <td>{pct}%</td>
+                <td className="mono">{getEstimatedEth(collab, idx)} CMU</td>
               </tr>
             );
           })}
         </tbody>
-        <tfoot className="bg-neutral-900/70 font-medium">
+        <tfoot>
           <tr>
-            <td className="px-4 py-3">Total</td>
-            <td className="px-4 py-3">{totalBps} bps</td>
-            <td className="px-4 py-3">{(totalBps / 100).toFixed(2)}%</td>
-            <td className="px-4 py-3 font-mono">{Number(simulationEth || 0).toFixed(6)} ETH</td>
+            <td colSpan={2}>Total</td>
+            <td>{totalBps} bps</td>
+            <td>{(totalBps / 100).toFixed(2)}%</td>
+            <td className="mono">{Number(simulationEth || 0).toFixed(6)} CMU</td>
           </tr>
         </tfoot>
       </table>

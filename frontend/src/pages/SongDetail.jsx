@@ -1,4 +1,3 @@
-
 /**
  * Halaman Detail Lagu
  * Branch: feat/song-detail (info hak cipta, tabel kolaborator, simulasi dana, tautan explorer)
@@ -57,21 +56,21 @@ export default function SongDetail() {
   const { tokenId } = useParams();
 
   const [song, setSong] = useState(null);
-  const [simulationEth, setSimulationEth] = useState("0.1");
+  const [simulationEth, setSimulationEth] = useState('0.1');
   const [previewAmountsWei, setPreviewAmountsWei] = useState([]);
   const [loading, setLoading] = useState(true);
   const [previewLoading, setPreviewLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   const contractAddress = import.meta.env.VITE_CONTRACT_ADDRESS;
-  const explorerBaseUrl = import.meta.env.VITE_EXPLORER_URL || "";
+  const explorerBaseUrl = import.meta.env.VITE_EXPLORER_URL || '';
 
   useEffect(() => {
     let active = true;
 
     async function fetchSong() {
       setLoading(true);
-      setError("");
+      setError('');
       try {
         const contract = await getReadOnlyContract();
         const [rawSong, rawCollabs] = await Promise.all([
@@ -82,7 +81,7 @@ export default function SongDetail() {
         setSong(normalizeSong(rawSong, rawCollabs, tokenId));
       } catch (err) {
         if (!active) return;
-        setError(err?.shortMessage || err?.message || "Gagal memuat detail lagu.");
+        setError(err?.shortMessage || err?.message || 'Gagal memuat detail lagu.');
       } finally {
         if (active) setLoading(false);
       }
@@ -147,18 +146,24 @@ export default function SongDetail() {
   );
 
   if (loading) {
-    return <div className="p-6 text-sm text-neutral-400">Memuat detail lagu #{tokenId}...</div>;
+    return (
+      <div className="detail-page">
+        <div className="card muted" style={{ marginTop: 0 }}>
+          Memuat detail lagu #{tokenId}...
+        </div>
+      </div>
+    );
   }
 
   if (error) {
     return (
-      <div className="mx-auto max-w-4xl space-y-4 p-6">
-        <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-200">
-          {error}
+      <div className="detail-page">
+        <div className="detail-topbar">
+          <Link to="/" className="back-link">
+            &larr; Kembali ke Katalog
+          </Link>
         </div>
-        <Link to="/" className="text-sm underline">
-          Kembali ke Katalog
-        </Link>
+        <div className="alert alert-error">{error}</div>
       </div>
     );
   }
@@ -166,68 +171,64 @@ export default function SongDetail() {
   if (!song) return null;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link to="/" className="text-sm text-neutral-400 hover:text-white">
-          ← Kembali ke Katalog
+    <div className="detail-page">
+      <div className="detail-topbar">
+        <Link to="/" className="back-link">
+          &larr; Kembali ke Katalog
         </Link>
-        <div className="flex flex-wrap gap-4 text-sm">
+        <div className="detail-links">
           {contractExplorerUrl && (
-            <a
-              href={contractExplorerUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="underline"
-            >
-              Kontrak di Explorer
+            <a href={contractExplorerUrl} target="_blank" rel="noreferrer">
+              Kontrak di Explorer ↗
             </a>
           )}
           {creatorExplorerUrl && (
-            <a
-              href={creatorExplorerUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="underline"
-            >
-              Kreator di Explorer
+            <a href={creatorExplorerUrl} target="_blank" rel="noreferrer">
+              Kreator di Explorer ↗
             </a>
           )}
         </div>
       </div>
 
-      <section className="grid gap-6 rounded-2xl border border-neutral-800 p-5 md:grid-cols-[240px_1fr]">
-        <div className="aspect-square overflow-hidden rounded-xl bg-neutral-900">
+      <section className="card detail-hero">
+        <div className="detail-cover">
           {song.coverUrl ? (
-            <img
-              src={song.coverUrl}
-              alt={song.title}
-              className="h-full w-full object-cover"
-            />
+            <img src={song.coverUrl} alt={song.title} />
           ) : (
-            <div className="flex h-full items-center justify-center text-xs text-neutral-500">
-              No Cover
-            </div>
+            <span>No Cover</span>
           )}
         </div>
 
-        <div className="space-y-4">
+        <div className="detail-meta">
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+            <span className="detail-token-badge">Token #{song.tokenId}</span>
+            {song.genre && <span className="catalog-badge">{song.genre}</span>}
+          </div>
+
           <div>
-            <p className="text-xs uppercase tracking-wider text-neutral-400">
-              Token #{song.tokenId}
+            <h1>{song.title}</h1>
+            <p className="muted" style={{ marginTop: '0.25rem' }}>
+              Musisi: <strong>{song.artist || '-'}</strong>
             </p>
-            <h1 className="text-2xl font-semibold">{song.title}</h1>
-            <p className="mt-1 break-all font-mono text-xs text-neutral-400">
-              Kreator: {song.artist || "-"}
-            </p>
+            {song.creator && (
+              <p className="muted mono" style={{ fontSize: '0.8rem', marginTop: '0.15rem', wordBreak: 'break-all' }}>
+                Kreator: {song.creator}
+              </p>
+            )}
+            {song.description && (
+              <p style={{ marginTop: '0.6rem', fontSize: '0.94rem', color: 'var(--text-secondary)' }}>
+                {song.description}
+              </p>
+            )}
           </div>
 
           {song.audioUrl && (
-            <audio controls src={song.audioUrl} className="w-full" />
+            <audio controls src={song.audioUrl} className="detail-audio" />
           )}
 
-          <div className="space-y-1.5 pt-2">
-            <label htmlFor="sim-eth" className="block text-sm font-medium">
-              Simulasi Pembagian Dana (ETH)
+          <div className="detail-sim">
+            <label htmlFor="sim-eth" className="form-label">
+              Simulasi Pembagian Dana (CMU)
             </label>
             <input
               id="sim-eth"
@@ -236,17 +237,19 @@ export default function SongDetail() {
               min="0"
               value={simulationEth}
               onChange={(e) => setSimulationEth(e.target.value)}
-              className="w-full max-w-xs rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm"
+              className="form-control"
             />
             {previewLoading && (
-              <p className="text-xs text-neutral-400">Menghitung previewSplit...</p>
+              <p className="muted" style={{ fontSize: '0.8rem', marginTop: '0.25rem' }}>
+                Menghitung previewSplit...
+              </p>
             )}
           </div>
         </div>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Kredit Kolaborator & Simulasi Royalti</h2>
+      <section>
+        <h2 className="detail-section-title">Kredit Kolaborator &amp; Simulasi Royalti</h2>
         <RoyaltyTable
           collaborators={song.collaborators}
           previewAmountsWei={previewAmountsWei}
@@ -255,8 +258,8 @@ export default function SongDetail() {
         />
       </section>
 
-      <section className="space-y-3 rounded-2xl border border-neutral-800 p-5">
-        <h2 className="text-lg font-semibold">Bayar Royalti</h2>
+      <section>
+        <h2 className="detail-section-title">Bayar Royalti</h2>
         <PayRoyaltyForm
           tokenId={song.tokenId}
           collaborators={song.collaborators}

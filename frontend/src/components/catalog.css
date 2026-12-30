@@ -19,20 +19,23 @@
 
 .catalog-header h1 {
   font-size: 1.75rem;
-  color: #111827;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
 }
 
 .catalog-header p {
-  margin-top: 0.25rem;
+  margin-top: 0.35rem;
 }
 
 .catalog-status {
   padding: 0.85rem 1rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  background-color: #ffffff;
-  color: #6b7280;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--muted);
   font-size: 0.9rem;
+  box-shadow: var(--shadow-xs);
 }
 
 .catalog-status-error {
@@ -162,10 +165,13 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
-  padding: 0.75rem 1.25rem;
-  background-color: #111827;
-  color: #f9fafb;
-  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+  padding: 0.85rem 1.5rem;
+  background-color: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.16);
 }
 
 .player-info {

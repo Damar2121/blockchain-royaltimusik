@@ -74,17 +74,17 @@ export default function PayRoyaltyForm({ tokenId, collaborators = [], onPaymentS
   }
 
   return (
-    <div className="card">
+    <div className="card" style={{ marginTop: 0 }}>
       <h3>Bayar Royalti (Payment Splitter)</h3>
       <p className="muted" style={{ marginTop: '0.25rem' }}>
         Dana yang dikirim akan langsung dibagi otomatis ke dompet seluruh kolaborator.
       </p>
 
       <form onSubmit={handleSubmit} style={{ marginTop: '1rem' }}>
-        <label htmlFor="royalty-amount" style={{ display: 'block', fontWeight: 600, fontSize: '0.9rem' }}>
-          Nominal Pembayaran (ETH)
+        <label htmlFor="royalty-amount" className="form-label">
+          Nominal Pembayaran (CMU)
         </label>
-        <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.4rem', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <input
             id="royalty-amount"
             type="number"
@@ -94,13 +94,8 @@ export default function PayRoyaltyForm({ tokenId, collaborators = [], onPaymentS
             onChange={(e) => setAmountEth(e.target.value)}
             placeholder="0.01"
             disabled={isSubmitting}
-            style={{
-              padding: '0.5rem 0.75rem',
-              borderRadius: '6px',
-              border: '1px solid #d1d5db',
-              fontSize: '0.95rem',
-              width: '200px',
-            }}
+            className="form-control"
+            style={{ width: '210px' }}
           />
           <button type="submit" className="btn" disabled={isSubmitting || !parsedAmount}>
             {isSubmitting ? 'Memproses Transaksi...' : 'Bayar Royalti'}
@@ -110,25 +105,14 @@ export default function PayRoyaltyForm({ tokenId, collaborators = [], onPaymentS
 
       {previewAmounts.length > 0 && (
         <div style={{ marginTop: '1rem' }}>
-          <p style={{ fontWeight: 600, fontSize: '0.9rem', marginBottom: '0.4rem' }}>
-            Estimasi Pembagian Dana:
-          </p>
-          <ul style={{ listStyle: 'none', display: 'grid', gap: '0.35rem', fontSize: '0.9rem' }}>
+          <p className="form-label">Estimasi Pembagian Dana</p>
+          <ul className="split-preview-list">
             {collaborators.map((collab, idx) => (
-              <li
-                key={`${collab.wallet}-${idx}`}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  padding: '0.4rem 0.6rem',
-                  backgroundColor: '#f3f4f6',
-                  borderRadius: '6px',
-                }}
-              >
+              <li key={`${collab.wallet}-${idx}`} className="split-preview-item">
                 <span>
                   {collab.role || 'Kolaborator'} ({Number(collab.shareBps ?? collab.share ?? 0) / 100}%)
                 </span>
-                <strong>{ethers.formatEther(previewAmounts[idx])} ETH</strong>
+                <strong className="mono">{ethers.formatEther(previewAmounts[idx])} CMU</strong>
               </li>
             ))}
           </ul>
@@ -136,13 +120,13 @@ export default function PayRoyaltyForm({ tokenId, collaborators = [], onPaymentS
       )}
 
       {error && (
-        <p style={{ color: '#dc2626', marginTop: '0.75rem', fontSize: '0.9rem' }}>
+        <p className="alert alert-error" style={{ marginTop: '0.85rem' }}>
           {error}
         </p>
       )}
 
       {txHash && (
-        <p style={{ color: '#16a34a', marginTop: '0.75rem', fontSize: '0.9rem', wordBreak: 'break-all' }}>
+        <p className="alert alert-success" style={{ marginTop: '0.85rem', wordBreak: 'break-all' }}>
           Pembayaran berhasil! Tx Hash:{' '}
           {EXPLORER_URL ? (
             <a
@@ -154,7 +138,7 @@ export default function PayRoyaltyForm({ tokenId, collaborators = [], onPaymentS
               {txHash}
             </a>
           ) : (
-            <strong>{txHash}</strong>
+            <strong className="mono">{txHash}</strong>
           )}
         </p>
       )}

@@ -9,19 +9,26 @@ export default function App() {
   return (
     <div className="app-layout">
       <header className="navbar">
-        <Link to="/" className="navbar-brand">
-          Royalti Musik Digital
-        </Link>
+        <div className="navbar-inner">
+          <Link to="/" className="navbar-brand">
+            <span className="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M18 4v10.55A4 4 0 1 1 16 11V7l-8 2v7.55A4 4 0 1 1 6 13V7l12-3z" />
+              </svg>
+            </span>
+            <span>Royalti Musik Digital</span>
+          </Link>
 
-        <nav className="navbar-links">
-          <NavLink to="/" end>
-            Katalog
-          </NavLink>
-          <NavLink to="/mint">Mint Lagu</NavLink>
-          <NavLink to="/history">Riwayat Royalti</NavLink>
-        </nav>
+          <nav className="navbar-links" aria-label="Navigasi Utama">
+            <NavLink to="/" end>
+              Katalog
+            </NavLink>
+            <NavLink to="/mint">Mint Lagu</NavLink>
+            <NavLink to="/history">Riwayat Royalti</NavLink>
+          </nav>
 
-        <WalletButton />
+          <WalletButton />
+        </div>
       </header>
 
       <main className="main-content">
@@ -34,7 +41,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        Kelompok 6 &middot; Sistem Manajemen Hak Cipta &amp; Royalti Musik Digital
+        Kelompok 6 &middot; Sistem Manajemen Hak Cipta &amp; Royalti Musik Digital &middot; CointmuDevnet
       </footer>
     </div>
   );

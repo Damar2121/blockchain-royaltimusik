@@ -180,27 +180,37 @@ export default function RoyaltyHistory() {
       ? history
       : history.filter((item) => item.tokenId === filterTokenId);
 
+  const alertClass =
+    payMessage.type === 'error'
+      ? 'alert alert-error'
+      : payMessage.type === 'success'
+      ? 'alert alert-success'
+      : 'alert alert-info';
+
   return (
     <section>
-      <h1>Riwayat Royalti</h1>
-      <p className="muted">
-        Pantau seluruh transaksi pembayaran royalti, rincian distribusi otomatis ke kolaborator, dan kirim pembayaran baru langsung dari kontrak Payment Splitter.
-      </p>
+      <div className="page-header">
+        <h1>Riwayat Royalti</h1>
+        <p className="muted">
+          Pantau seluruh transaksi pembayaran royalti, rincian distribusi otomatis ke kolaborator, dan kirim pembayaran baru langsung melalui Payment Splitter.
+        </p>
+      </div>
 
       {/* Form Pembayaran Royalti */}
-      <div className="card" style={{ marginTop: '1rem', marginBottom: '1.5rem' }}>
-        <h2 style={{ marginTop: 0 }}>Bayar Royalti Lagu</h2>
-        <form onSubmit={handlePayRoyalty} style={{ display: 'grid', gap: '0.75rem', maxWidth: '480px' }}>
+      <div className="card">
+        <h2>Bayar Royalti Lagu</h2>
+        <form onSubmit={handlePayRoyalty} className="history-form">
           <div>
-            <label htmlFor="song-select" style={{ display: 'block', marginBottom: '0.25rem' }}>
+            <label htmlFor="song-select" className="form-label">
               Pilih Lagu
             </label>
             <select
               id="song-select"
+              name="song-select"
+              className="form-control"
               value={selectedSongId}
               onChange={(e) => setSelectedSongId(e.target.value)}
               disabled={paying || songs.length === 0}
-              style={{ width: '100%', padding: '0.5rem' }}
             >
               {songs.length === 0 ? (
                 <option value="">Belum ada lagu terdaftar</option>
@@ -215,55 +225,47 @@ export default function RoyaltyHistory() {
           </div>
 
           <div>
-            <label htmlFor="royalty-amount" style={{ display: 'block', marginBottom: '0.25rem' }}>
-              Nominal (ETH)
+            <label htmlFor="royalty-amount" className="form-label">
+              Nominal (CMU)
             </label>
             <input
               id="royalty-amount"
+              name="royalty-amount"
               type="number"
               step="any"
               min="0"
               placeholder="Contoh: 0.01"
+              className="form-control"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               disabled={paying || songs.length === 0}
-              style={{ width: '100%', padding: '0.5rem' }}
             />
           </div>
 
-          <button type="submit" disabled={paying || songs.length === 0}>
-            {paying ? 'Memproses Transaksi...' : 'Bayar & Bagi Royalti'}
-          </button>
+          <div>
+            <button type="submit" className="btn" disabled={paying || songs.length === 0}>
+              {paying ? 'Memproses Transaksi...' : 'Bayar & Bagi Royalti'}
+            </button>
+          </div>
         </form>
 
         {payMessage.text && (
-          <div style={{ marginTop: '0.75rem' }}>
-            <p
-              style={{
-                color:
-                  payMessage.type === 'error'
-                    ? '#ef4444'
-                    : payMessage.type === 'success'
-                    ? '#22c55e'
-                    : 'inherit',
-                margin: 0,
-              }}
-            >
-              {payMessage.text}
-            </p>
+          <div className={alertClass} style={{ marginTop: '1rem' }}>
+            <p style={{ margin: 0 }}>{payMessage.text}</p>
             {payMessage.txHash && (
-              <p className="muted" style={{ margin: '0.25rem 0 0' }}>
+              <p style={{ margin: '0.3rem 0 0', fontSize: '0.85rem' }}>
                 Tx Hash:{' '}
                 {getExplorerTxUrl(payMessage.txHash) ? (
                   <a
                     href={getExplorerTxUrl(payMessage.txHash)}
                     target="_blank"
                     rel="noreferrer"
+                    className="mono"
                   >
-                    {shortenAddress(payMessage.txHash)}
+                    {shortenAddress(payMessage.txHash)} ↗
                   </a>
                 ) : (
-                  <code>{shortenAddress(payMessage.txHash)}</code>
+                  <code className="mono">{shortenAddress(payMessage.txHash)}</code>
                 )}
               </p>
             )}
@@ -272,23 +274,17 @@ export default function RoyaltyHistory() {
       </div>
 
       {/* Tabel Riwayat Royalti */}
-      <div className="card">
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '0.75rem',
-            marginBottom: '1rem',
-          }}
-        >
-          <h2 style={{ margin: 0 }}>Riwayat Transaksi</h2>
-          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+      <div className="card" style={{ marginTop: '1.25rem' }}>
+        <div className="history-card-header">
+          <h2>Riwayat Transaksi</h2>
+          <div className="history-controls">
             <select
+              id="history-song-filter"
+              name="history-song-filter"
+              aria-label="Filter berdasarkan lagu"
+              className="form-control"
               value={filterTokenId}
               onChange={(e) => setFilterTokenId(e.target.value)}
-              style={{ padding: '0.4rem' }}
             >
               <option value="all">Semua Lagu</option>
               {songs.map((song) => (
@@ -297,68 +293,71 @@ export default function RoyaltyHistory() {
                 </option>
               ))}
             </select>
-            <button type="button" onClick={loadData} disabled={loading}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={loadData}
+              disabled={loading}
+            >
               {loading ? 'Memuat...' : 'Refresh'}
             </button>
           </div>
         </div>
 
         {error && (
-          <p style={{ color: '#ef4444', marginTop: 0 }}>{error}</p>
+          <div className="alert alert-error" style={{ marginBottom: '1rem', wordBreak: 'break-word' }}>
+            {error}
+          </div>
         )}
 
         {loading ? (
           <p className="muted">Memuat riwayat royalti dari blockchain...</p>
         ) : filteredHistory.length === 0 ? (
-          <p className="muted">Belum ada transaksi pembayaran royalti.</p>
+          <div className="alert">Belum ada transaksi pembayaran royalti.</div>
         ) : (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+          <div className="table-wrap">
+            <table className="data-table">
               <thead>
-                <tr style={{ borderBottom: '1px solid #334155' }}>
-                  <th style={{ padding: '0.75rem' }}>Waktu</th>
-                  <th style={{ padding: '0.75rem' }}>Lagu</th>
-                  <th style={{ padding: '0.75rem' }}>Pembayar</th>
-                  <th style={{ padding: '0.75rem' }}>Nominal</th>
-                  <th style={{ padding: '0.75rem' }}>Rincian Pembagian</th>
-                  <th style={{ padding: '0.75rem' }}>Tx Hash</th>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Lagu</th>
+                  <th>Pembayar</th>
+                  <th>Nominal</th>
+                  <th>Rincian Pembagian</th>
+                  <th>Tx Hash</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredHistory.map((item) => {
                   const explorerUrl = getExplorerTxUrl(item.txHash);
                   return (
-                    <tr key={`${item.txHash}-${item.tokenId}`} style={{ borderBottom: '1px solid #1e293b' }}>
-                      <td style={{ padding: '0.75rem', whiteSpace: 'nowrap' }}>
-                        {formatDate(item.timestamp)}
-                      </td>
-                      <td style={{ padding: '0.75rem' }}>
+                    <tr key={`${item.txHash}-${item.tokenId}`}>
+                      <td style={{ whiteSpace: 'nowrap' }}>{formatDate(item.timestamp)}</td>
+                      <td>
                         <div><strong>{item.songTitle}</strong></div>
-                        <div className="muted" style={{ fontSize: '0.85rem' }}>
-                          #{item.tokenId} • {item.songArtist}
+                        <div className="muted" style={{ fontSize: '0.82rem' }}>
+                          #{item.tokenId} &middot; {item.songArtist}
                         </div>
                       </td>
-                      <td style={{ padding: '0.75rem', fontFamily: 'monospace' }}>
-                        {shortenAddress(item.payer)}
+                      <td className="mono">{shortenAddress(item.payer)}</td>
+                      <td style={{ whiteSpace: 'nowrap' }}>
+                        <strong className="mono">{ethers.formatEther(item.totalAmount)} CMU</strong>
                       </td>
-                      <td style={{ padding: '0.75rem', whiteSpace: 'nowrap' }}>
-                        <strong>{ethers.formatEther(item.totalAmount)} ETH</strong>
-                      </td>
-                      <td style={{ padding: '0.75rem' }}>
+                      <td>
                         {item.distributions.length === 0 ? (
                           <span className="muted">-</span>
                         ) : (
-                          <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.9rem' }}>
+                          <ul className="history-dist-list">
                             {item.distributions.map((dist, idx) => (
                               <li key={`${item.txHash}-${idx}`}>
                                 <strong>{dist.role || 'Kolaborator'}</strong> ({shortenAddress(dist.collaborator)}):{' '}
-                                {ethers.formatEther(dist.amount)} ETH
+                                <span className="mono">{ethers.formatEther(dist.amount)} CMU</span>
                               </li>
                             ))}
                           </ul>
                         )}
                       </td>
-                      <td style={{ padding: '0.75rem', fontFamily: 'monospace', whiteSpace: 'nowrap' }}>
+                      <td className="mono" style={{ whiteSpace: 'nowrap' }}>
                         {explorerUrl ? (
                           <a href={explorerUrl} target="_blank" rel="noreferrer">
                             {shortenAddress(item.txHash)} ↗
